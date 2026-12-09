@@ -2682,6 +2682,15 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    # 控制台编码不一定是 UTF-8：英文 Windows 和 CI runner 上是 cp1252，
+    # 中文一 print 就抛 UnicodeEncodeError，服务还没起来进程就死了。
+    # 只改 errors 不改 encoding，让编不了的字变成 ?，输出照常。
+    for _stream in (sys.stdout, sys.stderr):
+        try:
+            _stream.reconfigure(errors="replace")
+        except Exception:
+            pass
+
     # 端口被占就先说清楚，不要静默起一个抢不到端口的进程
     try:
         _p = socket.create_connection(("127.0.0.1", PORT), timeout=1.0)
@@ -2690,9 +2699,9 @@ if __name__ == "__main__":
     except OSError:
         alive = False
     if alive and "--force" not in sys.argv:
-        print(f"端口 {PORT} 已经有服务台在跑。")
+        print(f"端口 {PORT} 已经有 Archport 在跑。")
         print("重复启动会让旧进程继续接请求、你改的代码不生效。")
-        print(f"要替换它：先结束占用 {PORT} 的进程，或运行 server.py --force")
+        print(f"要替换它：先结束占用 {PORT} 的进程，或运行 archport.py --force")
         sys.exit(1)
 
     load_archive()   # 不加载的话，重启后手绑的路径/启动命令会被扫描结果覆盖掉
