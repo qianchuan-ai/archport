@@ -1720,6 +1720,8 @@ main#pgrid .card .fb{display:flex;gap:4px;align-items:center;flex-direction:row-
 :root[data-theme=light] article.card{box-shadow:0 1px 3px rgba(30,45,90,.05)}
 .empty{padding:50px 0;margin:0}
 .cnt{color:var(--faint);margin-left:4px;font-weight:400}
+.brand{display:flex;align-items:center;gap:11px}
+.brand>.mark{width:36px;height:36px;flex:0 0 auto}
 @media(max-width:860px){
  .sec{padding:0 14px}
  .row{grid-template-columns:12px 66px minmax(0,1fr) auto;gap:10px}
@@ -1728,9 +1730,12 @@ main#pgrid .card .fb{display:flex;gap:4px;align-items:center;flex-direction:row-
 </style></head><body>
 <header>
   <div class="hd">
-    <div>
-      <h1 data-i18n="title">Archport</h1>
-      <div class="meta" id="meta">正在扫描…</div>
+    <div class="brand">
+      <svg class="mark" viewBox="12 9.5 40 47" aria-hidden="true"><defs><linearGradient id="archportGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--brand,#6c63ff)"/><stop offset="1" stop-color="var(--cyan,#22d3ee)"/></linearGradient></defs><path d="M15 55V30a17 17 0 0 1 34 0v25" fill="none" stroke="url(#archportGrad)" stroke-width="4.6" stroke-linecap="round"/><rect x="22" y="41" width="6.4" height="9" rx="2.2" fill="var(--brand,#6c63ff)" opacity=".42"/><rect x="28.8" y="34" width="6.4" height="16" rx="2.2" fill="var(--cyan,#22d3ee)"/><rect x="35.6" y="41" width="6.4" height="9" rx="2.2" fill="var(--brand,#6c63ff)" opacity=".42"/></svg>
+      <div>
+        <h1 data-i18n="title">Archport</h1>
+        <div class="meta" id="meta">正在扫描…</div>
+      </div>
     </div>
     <input id="q" class="q" placeholder="搜索端口、名字、路径…" oninput="applyFilter()">
   </div>
