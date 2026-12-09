@@ -83,7 +83,13 @@ jobs:
       - name: Check no runtime data was committed
         shell: pwsh
         run: |
-          $bad = @("services.json","pins.json","labels.json","prefs.json","config.json","服务索引.md")
-          foreach ($f in $bad) { if (Test-Path $f) { throw "运行时文件不该进仓库: $f" } }
-          if (Test-Path "logs") { throw "logs/ 不该进仓库" }
-          if (Test-Path "__pycache__") { throw "__pycache__/ 不该进仓库" }
+          # 判断标准是 git 是否跟踪，不是文件是否存在 ——
+          # smoke test 本身会在工作区生成这些文件，那是正常的。
+          $tracked = git ls-files
+          $bad = @("services.json","pins.json","labels.json","prefs.json","config.json","服务索引.md",".bookmarks_cache.json",".history_cache.sqlite")
+          foreach ($f in $bad) {
+            if ($tracked -contains $f) { throw "运行时文件被提交进仓库: $f" }
+          }
+          $leaked = $tracked | Where-Object { $_ -like "logs/*" -or $_ -like "__pycache__/*" }
+          if ($leaked) { throw "不该入库的路径: $($leaked -join ', ')" }
+          "working tree is clean of runtime data"
