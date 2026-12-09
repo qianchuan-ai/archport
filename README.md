@@ -4,6 +4,7 @@
 ![Python](https://img.shields.io/badge/python-3.8%2B-3776AB?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-22D3EE?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-3DA639?style=flat-square)
+[![CI](https://github.com/qianchuan-ai/archport/actions/workflows/ci.yml/badge.svg)](https://github.com/qianchuan-ai/archport/actions/workflows/ci.yml)
 
 **Twelve services running on your laptop. Reboot. Every bookmark is dead.**
 
