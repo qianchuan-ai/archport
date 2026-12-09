@@ -1,0 +1,22 @@
+# 运行时产生的数据，不进仓库
+services.json
+pins.json
+labels.json
+prefs.json
+config.json
+服务索引.md
+logs/
+__pycache__/
+*.py[cod]
+
+# 浏览器缓存副本（含真实浏览记录）
+.bookmarks_cache.json
+.history_cache.sqlite
+.bm_tmp.json
+.t.json
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
