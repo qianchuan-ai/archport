@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 64" width="1008" height="256" role="img" aria-label="Archport">
+  <g>
+    <path d="M15 55V30a17 17 0 0 1 34 0v25" fill="none" stroke="#4F46D6"
+          stroke-width="4.6" stroke-linecap="round"/>
+    <rect x="22" y="41" width="6.4" height="9" rx="2.2" fill="#4F46D6" opacity=".38"/>
+    <rect x="28.8" y="34" width="6.4" height="16" rx="2.2" fill="#0E9BB5"/>
+    <rect x="35.6" y="41" width="6.4" height="9" rx="2.2" fill="#4F46D6" opacity=".38"/>
+  </g>
+  <text x="78" y="43" fill="#141A2B" letter-spacing="-.4"
+        font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
+        font-size="30" font-weight="600">Archport</text>
+</svg>
