@@ -27,6 +27,7 @@ First public release.
 
 ### Fixed
 
+- Startup crashed with `UnicodeEncodeError` on any console whose encoding is not UTF-8 (English Windows, CI runners). The banner contains Chinese text and `→`, and `print()` raised before the server started serving. Output is now encoded defensively, so the port opens on any codepage.
 - Drive roots (`D:\`) were passed to `os.path.abspath()`, which resolves them against the current directory — every path under that drive failed to match.
 - The interpreter path (`node.exe`, `python.exe`) sitting first on the command line stole the project name from the actual project path.
 - Quoted paths containing spaces were truncated at the first space (`"C:\Program Files\..."` became `C:\Program`).
